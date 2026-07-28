@@ -47,12 +47,30 @@ function getInStockProducts(products=[]) { // should return products where inSto
 
 
 function findProductById(products=[], productId) { // should return one matching product or undefined.
+    for (const product of products) {
+        if (product.id === productId){
+            return product
+        }
+    }
 
+    return undefined;
 }
 
 
 function searchProducts(products=[], searchText='') { // should return products whose name includes the search text, ignoring casing.
+    let filteredArray = [];
+    
+    searchText = searchText.toLowerCase();
 
+    let productName = '';
+    for (const product of products) {
+        productName = product.name.toLowerCase();
+        if (productName.includes(searchText)) {
+            filteredArray.push(product);
+        }
+    }
+
+    return filteredArray;
 }
 
 // TEST
@@ -70,14 +88,13 @@ const products = [
   },
 ];
 
-console.log (getInStockProducts(products));
 
-// console.log(filterByCategory(products, 'stationery').map((product) => product.name));
-// console.log(filterByMaxPrice(products, 20).map((product) => product.name));
-// console.log(findProductById(products, 3));
-// console.log(searchProducts(products, 'pen').map((product) => product.name));
-// console.log(getInStockProducts(products).map((product) => product.name));
-// console.log(findProductById(products, 99));
+console.log(filterByCategory(products, 'stationery').map((product) => product.name));
+console.log(filterByMaxPrice(products, 20).map((product) => product.name));
+console.log(findProductById(products, 3));
+console.log(searchProducts(products, 'pen').map((product) => product.name));
+console.log(getInStockProducts(products).map((product) => product.name));
+console.log(findProductById(products, 99));
 
 
 // Supposed output
