@@ -2,7 +2,17 @@
 // and one helper should return a single product.
 
 function filterByCategory(products=[], category='') { // should return products in the matching category.
+    let filteredArray = [];
+    
+    function fltrByCatHelperFunc (value) {
+        if (value.category === category) {
+            filteredArray.push(value);
+        }
+    }
 
+    products.forEach(fltrByCatHelperFunc);
+
+    return filteredArray;
 }
 
 
@@ -27,18 +37,21 @@ function searchProducts(products=[], searchText='') { // should return products 
 
 // TEST
 
-// const products = [
-//   { id: 1, name: 'Notebook', category: 'stationery', price: 10, inStock: true },
-//   { id: 2, name: 'Desk Lamp', category: 'home', price: 35, inStock: false },
-//   { id: 3, name: 'Pen Set', category: 'stationery', price: 6, inStock: true },
-//   {
-//     id: 4,
-//     name: 'Water Bottle',
-//     category: 'fitness',
-//     price: 18,
-//     inStock: true,
-//   },
-// ];
+const products = [
+  { id: 1, name: 'Notebook', category: 'stationery', price: 10, inStock: true },
+  { id: 2, name: 'Desk Lamp', category: 'home', price: 35, inStock: false },
+  { id: 3, name: 'Pen Set', category: 'stationery', price: 6, inStock: true },
+  {
+    id: 4,
+    name: 'Water Bottle',
+    category: 'fitness',
+    price: 18,
+    inStock: true,
+  },
+];
+
+console.log (filterByCategory(products, 'stationery'));
+
 // console.log(filterByCategory(products, 'stationery').map((product) => product.name));
 // console.log(filterByMaxPrice(products, 20).map((product) => product.name));
 // console.log(findProductById(products, 3));
