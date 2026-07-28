@@ -45,3 +45,13 @@ function searchProducts(products=[], searchText='') { // should return products 
 // console.log(searchProducts(products, 'pen').map((product) => product.name));
 // console.log(getInStockProducts(products).map((product) => product.name));
 // console.log(findProductById(products, 99));
+
+
+// Supposed output
+
+// ["Notebook", "Pen Set"]
+// ["Notebook", "Pen Set", "Water Bottle"]
+// { id: 3, name: "Pen Set", category: "stationery", price: 6, inStock: true }
+// ["Pen Set"]
+// ["Notebook", "Pen Set", "Water Bottle"]
+// undefined
