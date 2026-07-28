@@ -32,7 +32,17 @@ function filterByMaxPrice(products=[], maxPrice) { // should return products at 
 
 
 function getInStockProducts(products=[]) { // should return products where inStock is true.
+    let filteredArray = [];
+    
+    function getInStockHelperFunc (value) {
+        if (value.inStock) {
+            filteredArray.push(value);
+        }
+    }
 
+    products.forEach(getInStockHelperFunc);
+
+    return filteredArray;
 }
 
 
@@ -60,7 +70,7 @@ const products = [
   },
 ];
 
-console.log (filterByMaxPrice(products, 20));
+console.log (getInStockProducts(products));
 
 // console.log(filterByCategory(products, 'stationery').map((product) => product.name));
 // console.log(filterByMaxPrice(products, 20).map((product) => product.name));
