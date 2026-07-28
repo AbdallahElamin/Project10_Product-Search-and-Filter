@@ -17,7 +17,17 @@ function filterByCategory(products=[], category='') { // should return products 
 
 
 function filterByMaxPrice(products=[], maxPrice) { // should return products at or below the max price.
+    let filteredArray = [];
+    
+    function fltrByMaxHelperFunc (value) {
+        if (value.price <= maxPrice) {
+            filteredArray.push(value);
+        }
+    }
 
+    products.forEach(fltrByMaxHelperFunc);
+
+    return filteredArray;
 }
 
 
@@ -50,7 +60,7 @@ const products = [
   },
 ];
 
-console.log (filterByCategory(products, 'stationery'));
+console.log (filterByMaxPrice(products, 20));
 
 // console.log(filterByCategory(products, 'stationery').map((product) => product.name));
 // console.log(filterByMaxPrice(products, 20).map((product) => product.name));
